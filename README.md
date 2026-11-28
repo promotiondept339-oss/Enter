@@ -1,9 +1,12 @@
-# Cube Baby Studio
+# Pedal Studio
 
-Android editor for the M-VAVE / CUVAVE Cube Baby pedal. Based on [CubeSuite by wkonda](https://github.com/wkonda/CubeSuite), licensed under GPL-3.0; see `LICENSE`.
+Android app project for two guitar processors:
 
-- USB-OTG is used for editing and saving presets A, B and C.
-- Bluetooth is for audio playback; preset editing uses USB.
-- GitHub Actions builds a release APK on pushes to main/master and attaches APKs to tagged releases.
+- **M-VAVE / CUVAVE Cube Baby** — existing USB-OTG preset editor for presets A, B and C.
+- **DigiTech GNX3000** — device-selection entry is present; USB-MIDI/SysEx communication and preset editing are still under development and are not yet functional.
 
-A cloud build does not replace testing with a physical Cube Baby pedal and compatible USB-OTG cable.
+Choose the pedal from the app's first screen. Bluetooth is for audio playback; preset editing uses a wired USB connection.
+
+Based on [CubeSuite by wkonda](https://github.com/wkonda/CubeSuite), licensed under GPL-3.0; see `LICENSE`.
+
+A successful cloud build does not replace testing with both physical pedals and compatible USB cables/adapters.
