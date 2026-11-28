@@ -102,7 +102,7 @@ class MainActivity : ComponentActivity() {
                             )
                         )
                     }
-                    else -> Gnx3000Status(onBack = { selectedDevice = null })
+                    else -> Gnx3000Screen(onBack = { selectedDevice = null })
                 }
             }
         }
