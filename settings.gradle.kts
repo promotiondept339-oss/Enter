@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "CubeSuite"
-include(":app")
+include(":app", ":gnx")
