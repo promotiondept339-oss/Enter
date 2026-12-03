@@ -50,10 +50,11 @@ fun Gnx3000Screen(onBack: () -> Unit) {
     }
 
     DisposableEffect(midiManager) {
+        var listener: MidiManager.DeviceCallback? = null
         if (midiManager == null) {
             status.value = "Android MIDI service is not available on this phone."
         } else {
-            val listener = object : MidiManager.DeviceCallback() {
+            listener = object : MidiManager.DeviceCallback() {
                 override fun onDeviceAdded(info: MidiDeviceInfo) { refresh() }
                 override fun onDeviceRemoved(info: MidiDeviceInfo) {
                     if (openedDevice.value?.info?.id == info.id) {
@@ -65,11 +66,13 @@ fun Gnx3000Screen(onBack: () -> Unit) {
             }
             midiManager.registerDeviceCallback(listener, handler)
             refresh()
-            onDispose {
-                midiManager.unregisterDeviceCallback(listener)
-                openedDevice.value?.close()
-                openedDevice.value = null
+        }
+        onDispose {
+            if (midiManager != null && listener != null) {
+                midiManager.unregisterDeviceCallback(listener!!)
             }
+            openedDevice.value?.close()
+            openedDevice.value = null
         }
     }
 
