@@ -28,7 +28,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gnx3000-editor-apk
-          path: gnx/build/outputs/apk/release/gnx-release.apk
+          path: gnx/build/outputs/apk/release/*.apk
           if-no-files-found: error
       - name: Publish tagged releases
         if: startsWith(github.ref, 'refs/tags/')
@@ -36,4 +36,4 @@ jobs:
         with:
           files: |
             app/build/outputs/apk/release/app-release.apk
-            gnx/build/outputs/apk/release/gnx-release.apk
+            gnx/build/outputs/apk/release/*.apk
