@@ -126,7 +126,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun closeDevice() {
-        try { receivePort?.disconnect() } catch (_: Exception) {}
         try { receivePort?.close() } catch (_: Exception) {}
         try { sendPort?.close() } catch (_: Exception) {}
         try { opened?.close() } catch (_: Exception) {}
